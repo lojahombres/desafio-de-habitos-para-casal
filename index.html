@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corpo e Bolso</title>
+<meta name="claude:search" content="Desafio de 30 dias para um casal comer em casa, se mexer e gastar menos. Tem marmita que se enche ao marcar os hábitos do dia, cardápio de quatro semanas, lista de compras com quantidades, passo a passo do preparo, treino com cronômetro e cofrinho. Visual vermelho-tomate com marmita de inox. Também: rastreador de hábitos, meal prep, planejador de refeições.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1210);--ink:light-dark(#2a1510,#fbeee9);--soft:light-dark(#6d534c,#c9aea6);--red:light-dark(#c4301c,#8e2214);--act:light-dark(#b32a17,#ff8a73);--line:light-dark(#e6d8d3,#48302a);--field:light-dark(#fbf1ee,#2b1c18);--egg:#ffc531;--leaf:light-dark(#2f7d32,#7ccf7f);--steel:light-dark(#cfd5d8,#8b9498);--well:light-dark(#e9edef,#a9b2b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p{margin:0}h2{font-size:30px;line-height:1.1}h3{font-size:19px;line-height:1.25}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--egg);outline-offset:2px}
+.wrap{max-width:1040px;margin:auto;padding-inline:16px}
+.top{background:var(--red);color:#fff;padding-block:16px 34px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar h1{font-size:20px}
+.ghost{background:none;border:1px solid #ffffff80;border-radius:10px;min-height:44px;padding:0 14px;color:#fff}
+.day{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;margin:12px auto;max-width:560px}
+.day b{font-size:clamp(24px,6vw,34px);line-height:1.1;display:block}
+.day button{height:44px;border:0;border-radius:10px;background:#ffffff26;color:#fff;font-size:24px}.day button:disabled{opacity:.3}
+.tray{max-width:560px;margin:auto;background:var(--steel);border-radius:30px;padding:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;box-shadow:inset 0 3px 0 #ffffffa0,inset 0 -4px 0 #00000026,0 12px 0 #00000030}
+.tray button{border:0;border-radius:18px;background:var(--well);color:#2a1510;box-shadow:inset 0 5px 0 #0000001f;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;line-height:1.15;font-weight:500;font-size:14px;min-height:112px}
+.tray .big{grid-column:span 2;min-height:150px;font-size:16px}
+.tray svg{width:100%;height:66px;opacity:.2;filter:grayscale(1)}.tray .big svg{height:100px}
+.tray [aria-pressed=true]{background:#fff}.tray [aria-pressed=true] svg{opacity:1;filter:none}
+.tray .who{grid-column:span 2;text-align:center;color:#2a1510;font-weight:700;font-size:15px;margin-bottom:-5px;overflow-wrap:anywhere}
+.crave{display:block;width:100%;max-width:560px;margin:26px auto 0;min-height:54px;border:0;border-radius:14px;background:var(--egg);color:#2a1510;font-weight:700;font-size:17px}
+section.view{padding-block:26px}.view[hidden]{display:none}
+.two{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));align-items:start}
+.stack>*+*{margin-top:12px}.soft{color:var(--soft)}
+.num{font-size:44px;font-weight:700;line-height:1}
+.meter{height:14px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--leaf);border-radius:9px}.meter.over i{background:var(--act)}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.dots button{border:1px solid var(--line);border-radius:8px;height:44px;padding:0;background:var(--field);font-size:14px}
+.dots .p1{background:#ffdf8c;color:#2a1510}.dots .p2{background:var(--egg);color:#2a1510}.dots .p3{background:#2f7d32;color:#fff}.dots .sel{outline:3px solid var(--act)}
+ul,ol{margin:0;padding:0;list-style:none}
+.rows li{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;min-height:52px}
+.rows .g{flex:1}.rows small,small{display:block;font-size:14px;color:var(--soft)}
+.done .g b{text-decoration:line-through;opacity:.55}
+.btn{border:1px solid var(--line);background:var(--field);border-radius:10px;min-height:44px;padding:0 14px;font-weight:500}
+.main{background:var(--red);border-color:transparent;color:#fff}
+.btn[aria-pressed=true]{background:var(--egg);color:#2a1510;border-color:transparent}
+.chk{width:44px;height:44px;flex:none;border:2px solid var(--soft);border-radius:12px;background:none;font-size:22px;line-height:1;color:transparent}
+.chk[aria-pressed=true]{background:#2f7d32;border-color:#2f7d32;color:#fff}
+.weeks{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+label{display:block;font-weight:500;font-size:15px}
+input,select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 12px;font-size:16px;margin-top:4px}
+input[type=checkbox]{width:24px;min-height:24px;vertical-align:middle;margin:0 8px 0 0}
+form{display:grid;gap:12px}.inline{display:flex;gap:8px;align-items:end}.inline label{flex:1}
+details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}details p{padding:0 0 12px}
+.steps li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0);z-index:2}
+nav a{flex:1;max-width:150px;text-align:center;padding:17px 0;color:var(--soft);text-decoration:none;font-size:14px;font-weight:500;border-top:4px solid transparent}
+nav a[aria-current]{color:var(--act);border-color:var(--act)}
+#warn{background:var(--egg);color:#2a1510;padding:10px 16px;text-align:center}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#2a1510;color:#fff;border-radius:12px;padding:12px 16px;z-index:3;width:max-content;max-width:90vw}
+dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);width:min(480px,92vw);padding:22px;max-height:88vh;overflow:auto}dialog::backdrop{background:#000a}
+#clock{font-size:64px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-casa" viewBox="0 0 200 100"><path d="M12 72C6 34 48 16 84 24s46 34 36 58-98 24-108-10z" fill="#f4ead2"/><path d="M20 76c20 16 80 16 98 2-6 18-88 20-98-2z" fill="#dccda6"/><g fill="#fff"><ellipse cx="44" cy="46" rx="8" ry="3.5" transform="rotate(20 44 46)"/><ellipse cx="68" cy="38" rx="8" ry="3.5" transform="rotate(-30 68 38)"/><ellipse cx="60" cy="62" rx="8" ry="3.5"/><ellipse cx="90" cy="52" rx="8" ry="3.5" transform="rotate(40 90 52)"/><ellipse cx="36" cy="66" rx="8" ry="3.5" transform="rotate(-20 36 66)"/></g><path d="M100 62c4-34 40-46 66-34s30 50 6 60-76 6-72-26z" fill="#5a2415"/><g fill="#8b3d23"><ellipse cx="126" cy="54" rx="11" ry="7" transform="rotate(-25 126 54)"/><ellipse cx="152" cy="42" rx="11" ry="7" transform="rotate(20 152 42)"/><ellipse cx="164" cy="64" rx="11" ry="7" transform="rotate(-40 164 64)"/><ellipse cx="136" cy="76" rx="11" ry="7"/></g></symbol>
+<symbol id="i-lixo" viewBox="0 0 200 100"><path d="M20 66c2-32 34-54 62-40 22-22 66-12 74 12 34 2 32 46 4 50-24 12-124 14-140-22z" fill="#3f9142"/><path d="M36 66c22-24 46-22 66-6 20-22 46-20 60-2-14 30-110 38-126 8z" fill="#76bf55"/><circle cx="72" cy="58" r="19" fill="#d63a24"/><circle cx="72" cy="58" r="13" fill="#f2705a"/><circle cx="134" cy="62" r="17" fill="#f58a1f"/><circle cx="134" cy="62" r="8" fill="#ffb14d"/><g fill="#ffe3a3"><circle cx="67" cy="54" r="2.5"/><circle cx="78" cy="56" r="2.5"/><circle cx="71" cy="65" r="2.5"/></g></symbol>
+<symbol id="i-mov" viewBox="0 0 100 66"><path d="M10 16c10 8 22 6 28-4l24 22c8 6 28 4 30 18H10z" fill="#d63a24"/><path d="M8 50h86c0 8-4 10-10 10H16c-6 0-8-4-8-10z" fill="#fff" stroke="#2a1510" stroke-width="2"/><path d="M42 24l8-6M50 31l8-6M58 38l8-6" stroke="#fff" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="i-agua" viewBox="0 0 100 66"><path d="M28 4h44l-6 58H34z" fill="#e4f5fb" stroke="#7fb4c6" stroke-width="2"/><path d="M31 22c12-6 24 6 38 0l-4 38H35z" fill="#43b0d8"/><path d="M38 28l3 26" stroke="#c9eefb" stroke-width="4" stroke-linecap="round"/></symbol>
+</defs></svg>
+<div id="warn" hidden></div>
+<header class="top"><div class="wrap">
+<div class="bar"><h1>Corpo e Bolso</h1><button class="ghost" id="cfgOpen">Ajustes</button></div>
+<div id="hero"></div>
+</div></header>
+<main class="wrap">
+<section class="view" id="v-hoje"><div class="two"><div class="stack" id="plan"></div><div class="stack" id="score"></div></div></section>
+<section class="view" id="v-cardapio" hidden><h2>Cardápio</h2><div class="weeks" data-weeks></div><div class="two"><div class="stack" id="menu"></div><div class="stack" id="prep"></div></div></section>
+<section class="view" id="v-compras" hidden><h2>Lista de compras</h2><div class="weeks" data-weeks></div><div id="sum" class="stack"></div>
+<form id="fx" class="inline" style="margin:18px 0"><label>Outro item<input id="xname" maxlength="60" autocomplete="off" placeholder="Ex.: papel-alumínio"></label><button class="btn">Adicionar</button></form><div class="two" id="list"></div></section>
+<section class="view" id="v-treino" hidden><h2>Treino em casa</h2><div class="two" style="margin-top:18px"><div class="stack"><p class="soft">Terça e quinta: força. Domingo: caminhada juntos. Mexer em outros dias também vale ponto.</p><div id="clock" role="timer">20:00</div><div class="weeks"><button class="btn main" id="tgo">Começar</button><button class="btn" id="tzero">Zerar</button></div><button class="btn" id="both">Marcar que nós dois nos mexemos hoje</button><p class="soft">Parem se sentirem dor no peito, tontura ou dor forte. Se alguém tem pressão alta, diabetes, lesão ou está há muito tempo parado, vale falar com um médico antes.</p></div><div id="ex"></div></div></section>
+<section class="view" id="v-cofrinho" hidden><h2>Cofrinho</h2><div class="two" style="margin-top:18px"><div class="stack" id="money"></div><div class="stack"><h3>Anotar</h3><form id="fm"><label>O que foi<select id="mt"><option value="economia">Deixamos de gastar</option><option value="mercado">Mercado</option><option value="livre">Refeição livre</option><option value="rua">Delivery ou lanche fora do plano</option></select></label><label>Valor em reais<input id="mv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><label>Observação, se quiser<input id="mn" maxlength="80" autocomplete="off"></label><button class="btn main">Salvar</button></form><h3 style="margin-top:26px">Últimas anotações</h3><ul class="rows" id="log"></ul></div></div></section>
+</main>
+<nav aria-label="Seções"><a href="#hoje">Hoje</a><a href="#cardapio">Cardápio</a><a href="#compras">Compras</a><a href="#treino">Treino</a><a href="#cofrinho">Cofrinho</a></nav>
+<div id="toast" role="status" hidden></div>
+<dialog id="dc" aria-labelledby="dct"><div class="stack"><h2 id="dct">Antes de pedir</h2><p>Dá para resolver com uma destas:</p><ul class="rows" id="opts"></ul><form id="fc"><label>Quanto sairia o pedido?<input id="cv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><button class="btn main">Cozinhamos! Guardar no cofrinho</button><button class="btn" type="button" data-close>Fechar</button></form></div></dialog>
+<dialog id="ds" aria-labelledby="dst"><div class="stack"><h2 id="dst">Ajustes</h2><form id="fs"><label>Nome 1<input id="s-a" maxlength="16"></label><label>Nome 2<input id="s-b" maxlength="16"></label><label>Começo do desafio (ajusta para a segunda-feira)<input id="s-ini" type="date"></label><label>Teto do mercado por semana (R$)<input id="s-teto" inputmode="decimal"></label><label>Limite da refeição livre (R$)<input id="s-livre" inputmode="decimal"></label><label>Prêmio da semana<input id="s-pw" maxlength="60"></label><label>Prêmio dos 30 dias<input id="s-pf" maxlength="60"></label><label><input id="s-fz" type="checkbox">Cabem 6 marmitas no freezer</label><button class="btn main">Salvar</button><button class="btn" type="button" data-close>Cancelar</button></form></div></dialog>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const brl=n=>(+n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const parse=s=>{s=String(s).replace(/[R$\s]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=Number(s);return n>0&&n<100000?Math.round(n*100)/100:0};
+// ---- datas (locais)
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d,12)};
+const add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((dt(a)-dt(b))/864e5),now=()=>iso(new Date());
+const fmt=(s,o)=>dt(s).toLocaleDateString('pt-BR',o),dm=s=>fmt(s,{day:'numeric',month:'short'}).replace('.','');
+// ---- alimentos: nome, unidade, embalagem, preço estimado, grupo
+const F={frango:['Peito de frango','kg',.5,12,0],carne:['Carne moída','kg',.5,18,0],lombo:['Lombo suíno','kg',.5,13,0],coxa:['Coxa e sobrecoxa','kg',1,14,0],ovo:['Ovos','un',12,11,0],
+batata:['Batata','kg',.5,3,1],doce:['Batata-doce','kg',.5,3,1],mandioca:['Mandioca descascada','kg',.5,4,1],cenoura:['Cenoura','un',1,.8,1],abobrinha:['Abobrinha','un',1,3,1],cebola:['Cebola','un',1,.8,1],alho:['Alho','cabeça',1,3,1],tomate:['Tomate','un',1,1,1],brocolis:['Brócolis','un',1,7,1],couve:['Couve','maço',1,4,1],alface:['Alface','pé',1,4,1],banana:['Banana','kg',1,6,1],maca:['Maçã','kg',1,11,1],
+arroz:['Arroz','kg',1,6,2],feijao:['Feijão','kg',1,7,2],macarrao:['Macarrão','kg',.5,5,2],molho:['Molho de tomate','sachê',1,3,2],creme:['Creme de leite','caixinha',1,4,2],milho:['Milho','lata',1,4,2],wrap:['Pão folha para wrap','pacote',1,10,2],flocao:['Flocão de milho','kg',.5,3,2],
+pao:['Pão de forma integral','pacote',1,10,3],leite:['Leite','litro',1,6,3],cafe:['Café','pacote de 250 g',1,17,3],queijo:['Queijo','kg',.15,9,3],tapioca:['Goma de tapioca','kg',.5,6,3]};
+const G=['Carnes e ovos','Verduras, legumes e frutas','Mercearia','Café da manhã e frios'];
+const BASE={ovo:6,alho:1,cebola:2,banana:1,maca:1,pao:2,leite:3,cafe:1,queijo:.15,coxa:1,batata:.6,alface:1};
+const M={ // marmitas: 6 porções
+m1:['Frango desfiado, arroz, feijão e legumes',{frango:.9,arroz:.4,feijao:.25,cenoura:3,abobrinha:2,cebola:1,tomate:2},'Cozinhe o frango na pressão por 15 min com cebola e tomate e desfie. Asse cenoura e abobrinha em cubos por 30 min a 200 °C.'],
+m2:['Carne moída com batata, arroz e feijão',{carne:.75,batata:.6,cenoura:2,arroz:.4,feijao:.25,cebola:1,tomate:2},'Refogue a carne até secar e dourar. Junte cebola, tomate, batata e cenoura em cubinhos, meio copo de água e tampe por 15 min.'],
+m3:['Strogonoff de frango com arroz e brócolis',{frango:.9,creme:2,molho:1,arroz:.4,brocolis:1,cebola:1},'Doure o frango em cubos com cebola, junte o molho por 5 min, desligue e misture o creme de leite. Sem champignon. Cozinhe o brócolis por 3 min.'],
+m4:['Frango assado, batata-doce e brócolis',{frango:.9,doce:1.2,brocolis:2,cebola:1},'Tempere o frango em tiras e asse com a batata-doce em cubos por 35 min a 200 °C. Cozinhe o brócolis por 3 min.'],
+m5:['Escondidinho de carne moída com couve',{carne:.75,mandioca:1.2,couve:1,cebola:1,tomate:2},'Cozinhe a mandioca na pressão por 20 min e amasse. Refogue a carne com cebola e tomate. Monte a carne embaixo e o purê em cima; couve refogada ao lado.'],
+m6:['Macarrão à bolonhesa com legumes',{macarrao:.5,carne:.6,molho:2,cenoura:2,abobrinha:1,cebola:1},'Refogue a carne, junte cenoura e abobrinha raladas e o molho por 10 min. Cozinhe o macarrão 2 min a menos que o pacote.'],
+m7:['Lombo suíno, arroz, feijão e couve',{lombo:.9,arroz:.4,feijao:.25,couve:1,cenoura:2,cebola:1},'Corte o lombo em cubos, doure bem e cozinhe na pressão por 20 min com cebola. Refogue a couve por 2 min.'],
+m8:['Galinhada com milho e cenoura',{frango:.8,arroz:.5,milho:1,cenoura:2,tomate:2,cebola:1},'Doure o frango em cubos, junte cebola, tomate, cenoura e o arroz cru. Cubra com o dobro de água quente e cozinhe por 18 min. Milho no final. Sem ervilha.']};
+const J={ // jantares: 2 porções
+d1:['Omelete de queijo com salada',15,{ovo:5,queijo:.1,tomate:1,alface:.5}],d2:['Wrap de frango',15,{frango:.3,wrap:1,alface:.5,tomate:1,cenoura:1}],d3:['Sopa de legumes com frango',25,{frango:.25,batata:.3,cenoura:2,abobrinha:1,cebola:1}],d4:['Macarrão com carne moída',15,{macarrao:.2,carne:.25,molho:1}],d5:['Sanduíche quente de frango',10,{frango:.25,queijo:.1,tomate:1,pao:.5}],d6:['Crepioca de queijo e tomate',10,{ovo:4,tapioca:.1,queijo:.1,tomate:1}],d7:['Arroz com ovo e salada',15,{ovo:4,arroz:.15,alface:.5,cenoura:1}],d8:['Cuscuz com ovo e queijo',15,{flocao:.2,ovo:4,queijo:.1}]};
+const W=[['m1','m2','d1','d2','d3','d4','d7'],['m3','m6','d8','d7','d1','d3','d2'],['m4','m5','d6','d4','d7','d2','d8'],['m8','m7','d1','d3','d4','d5','d6']];
+const EX=[['Agachamento','12 vezes','Pés na largura do quadril, desça como se fosse sentar. Mais fácil: sente e levante de uma cadeira. Mais difícil: segure uma mochila.'],['Elevação de quadril','15 vezes','Deitado, joelhos dobrados, suba o quadril apertando os glúteos por 2 segundos. Mais difícil: uma perna de cada vez.'],['Flexão apoiada na parede','10 vezes','Corpo reto, desça o peito até a parede. Mais difícil: apoie na bancada e depois no chão.'],['Remada com mochila','12 vezes','Tronco inclinado, costas retas, puxe a mochila até a cintura.'],['Prancha','20 segundos','Antebraços no chão e corpo alinhado. Mais fácil: joelhos apoiados.'],['Marcha parada','1 minuto','Joelhos altos, no ritmo em que ainda dá para conversar.']];
+// ---- estado
+const DEF={a:'Pessoa 1',b:'Pessoa 2',ini:'2027-01-04',teto:300,livre:70,pw:'Escolham juntos',pf:'Escolham juntos',fz:true};
+const COLS=['marcas','lista','extras','dinheiro','preparo','cardapio','config'],S={},ready={};COLS.forEach(c=>S[c]={});
+let db=null,dead=false,day=now(),wk=null,lastNow=now();const chain={};
+const C=k=>S.config[k]?.v??DEF[k];
+const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,2800)};
+const warn=t=>{$('warn').textContent=t||'';$('warn').hidden=!t};
+function put(col,id,data){ // data null = apagar
+ if(!dead&&!ready[col]){toast('Ainda carregando, tente em um instante.');return false}
+ const old=S[col][id];if(data)S[col][id]=data;else delete S[col][id];render();
+ if(db&&!dead){const k=col+'/'+id;chain[k]=(chain[k]||Promise.resolve()).then(()=>data?db.doc(k).set(data):db.doc(k).delete()).catch(e=>{if(S[col][id]===data||!data){if(old)S[col][id]=old;else delete S[col][id]}render();toast(e?.code==='invalid_argument'?'Seu acesso só permite ver. Peça acesso de Editor.':'Não foi salvo. Tente de novo.')})}
+ return true}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const wkOf=d=>Math.floor(diff(d,C('ini'))/7),inside=d=>{const n=diff(d,C('ini'));return n>=0&&n<30};
+const mon=w=>add(C('ini'),w*7),slot=(w,i)=>{const v=S.cardapio[w+'_'+i]?.r,d=W[w%4][i];return (i<2?M:J)[v]?v:d};
+const KEYS=[['casa',2],['lixo',1],['amov',1],['aagua',1],['bmov',1],['bagua',1]];
+const on=(d,k)=>!!S.marcas[d+'_'+k]?.on,pts=d=>KEYS.reduce((s,[k,v])=>s+(on(d,k)?v:0),0);
+const chk=(act,on,label)=>`<button class="chk" ${act} aria-pressed="${on}" aria-label="${esc(label)}">✓</button>`;
+// ---- telas
+function hero(){const t=now(),i=C('ini'),min=t<i?t:i,end=add(i,29),max=t<end?t:end;if(day<min)day=min;if(day>max)day=max;
+ const n=diff(day,i),sub=n<0?`Aquecimento. Faltam ${-n} ${n===-1?'dia':'dias'} para começar`:`Dia ${n+1} de 30`,name=day===t?'Hoje':fmt(day,{weekday:'long'}).replace(/^./,c=>c.toUpperCase());
+ const cell=(k,ic,l,b)=>`<button data-mark="${k}" class="${b?'big':''}" aria-pressed="${on(day,k)}"><svg aria-hidden="true"><use href="#i-${ic}"/></svg>${l}</button>`;
+ $('hero').innerHTML=`<div class="day"><button data-day="-1" aria-label="Dia anterior" ${day<=min?'disabled':''}>‹</button><div><b>${name}, ${dm(day)}</b>${sub}</div><button data-day="1" aria-label="Próximo dia" ${day>=max?'disabled':''}>›</button></div>
+ <div class="tray">${cell('casa','casa','Comida de casa',1)}${cell('lixo','lixo','Sem gastar com besteira',1)}<div class="who">${esc(C('a'))}</div><div class="who">${esc(C('b'))}</div>${cell('amov','mov','Me mexi')}${cell('aagua','agua','Água')}${cell('bmov','mov','Me mexi')}${cell('bagua','agua','Água')}</div>
+ <button class="crave" data-crave>Deu vontade de pedir comida</button>`}
+function today(){const wd=dt(day).getDay(),w=wkOf(day),ins=inside(day),L=[];
+ if(ins){if(wd)L.push(['Almoço',M[slot(w,wd<4?0:1)][0]]);else L.push(['Almoço','Coxa assada com batata e salada']);
+  L.push(['Jantar',wd===6?`Refeição livre, até ${brl(C('livre'))}. Dentro do limite, marca os dois pontos da comida`:wd?J[slot(w,wd+1)][0]:'Lanche leve com ovos e pão'])}
+ if(wd===2||wd===4)L.push(['Treino','Força em casa, 20 minutos']);if(wd===0)L.push(['Treino','Caminhada juntos, 20 a 30 minutos']);
+ if(wd===5)L.push(['Tarefa','Ver o que tem em casa e fechar a lista de compras']);if(wd===6)L.push(['Tarefa','Mercado depois do trabalho, só com a lista. De noite, feijão de molho']);if(wd===0)L.push(['Tarefa','Cozinhar as marmitas juntos. O passo a passo está em Cardápio']);
+ if(ins&&wd===3)L.push(['Tarefa',C('fz')?'Passar as marmitas de quinta e sexta para a geladeira':'Cozinhar as marmitas de quinta a sábado']);if(ins&&wd===5&&C('fz'))L.push(['Tarefa','Passar as marmitas de sábado para a geladeira']);
+ if(!ins)L.push(['Começo',`${fmt(C('ini'),{weekday:'long',day:'numeric',month:'long'})}. Mercado no sábado, ${dm(add(C('ini'),-2))}, e preparo no domingo`]);
+ $('plan').innerHTML=`<h2>O plano do dia</h2><ul class="rows">${L.map(([a,b])=>`<li><div class="g"><small>${a}</small><b>${esc(b)}</b></div></li>`).join('')}</ul>`;
+ const i=C('ini'),cw=Math.max(0,w),wp=[...Array(7)].reduce((s,_,k)=>{const d=add(mon(cw),k);return s+(inside(d)?pts(d):0)},0),tot=[...Array(30)].reduce((s,_,k)=>s+pts(add(i,k)),0),goal=cw===4?8:30;
+ $('score').innerHTML=`<h2>Pontos da semana</h2><div><span class="num">${wp}</span> de ${goal}</div><div class="meter"><i style="width:${Math.min(100,wp/goal*100)}%"></i></div><p>${wp>=goal?'Meta batida! Prêmio':'Prêmio da semana'}: <b>${esc(C('pw'))}</b></p>
+ <h3 style="margin-top:22px">30 dias, ${tot} pontos</h3><div class="dots">${[...Array(30)].map((_,k)=>{const d=add(i,k),p=pts(d);return`<button data-goto="${d}" ${d>now()?'disabled':''} class="${p>=5?'p3':p>=3?'p2':p?'p1':''} ${d===day?'sel':''}" aria-label="Dia ${k+1}, ${p} pontos">${k+1}</button>`}).join('')}</div><p>Prêmio final: <b>${esc(C('pf'))}</b></p>`}
+function buy(w){const q={...BASE},ad=o=>{for(const k in o)q[k]=(q[k]||0)+o[k]};for(let i=0;i<7;i++)ad(i<2?M[slot(w,i)][1]:J[slot(w,i)][2]);
+ return Object.keys(F).filter(k=>q[k]).map(k=>{const[n,u,p,c,g]=F[k],x=Math.ceil(q[k]/p-1e-9),t=x*p;return{k,n,g,c:x*c,q:u==='kg'?(t<1?Math.round(t*1000)+' g':t.toLocaleString('pt-BR')+' kg'):u==='un'?t+' un.':t+' '+(t>1?u.replace(/^(\S+)/,(m)=>m+'s'):u)}})}
+function menu(){const w=curW(),o=(T,i)=>`<select data-slot="${i}" aria-label="Trocar prato">${Object.keys(T).map(k=>`<option value="${k}" ${slot(w,i)===k?'selected':''}>${T[k][0]}${i>1?`, ${T[k][1]} min`:''}</option>`).join('')}</select>`,fz=C('fz');
+ if(!$('menu').contains(document.activeElement)||document.activeElement.tagName!=='SELECT')$('menu').innerHTML=`<h3>Marmitas do almoço, 6 de cada</h3><label>Segunda a quarta${o(M,0)}</label><label>Quinta a sábado${o(M,1)}</label><h3 style="margin-top:24px">Jantares rápidos</h3>${['Segunda','Terça','Quarta','Quinta','Sexta'].map((d,k)=>`<label>${d}${o(J,k+2)}</label>`).join('')}<p class="soft">Sábado: refeição livre. Domingo: coxa assada com batata e salada. Trocar um prato muda a lista de compras.</p>`;
+ const a=M[slot(w,0)],b=M[slot(w,1)],bean=a[1].feijao||b[1].feijao,rice=[a,b].some(m=>m[1].arroz&&m!==M.m8),fr=[2,3,4,5,6].some(i=>J[slot(w,i)][2].frango);
+ const P=[bean&&['mo','Feijão na pressão por 25 min. Deixe de molho na véspera'],['a',a[0]+'. '+a[2]],b!==a&&['b',(fz?'':'Na quarta: ')+b[0]+'. '+b[2]],rice&&['ar','Arroz para as marmitas, enquanto o resto cozinha'],fr&&['fr','Cozinhe e desfie o frango dos jantares. O de quinta e sexta vai para o freezer'],['mt','Monte as marmitas: metade legumes, um quarto proteína, um quarto arroz, massa ou batata'],['gl',`Tampe e guarde em até 2 horas. Segunda a quarta na geladeira${fz?', quinta a sábado no freezer':''}. Etiquete com o dia`],['es','Na hora de comer, esquente até sair vapor do meio']].filter(Boolean);
+ $('prep').innerHTML=`<h3>Preparo de domingo, ${dm(add(mon(w),-1))}</h3><p class="soft">Reservem umas 2 horas. Um cozinha, o outro corta e lava.</p><ul class="rows">${P.map(([k,t])=>{const v=!!S.preparo[w+'_'+k]?.on;return`<li class="${v?'done':''}">${chk(`data-prep="${k}"`,v,t)}<div class="g">${esc(t)}</div></li>`}).join('')}</ul>`}
+function list(){const w=curW(),I=buy(w),st=k=>S.lista[w+'_'+k]?.s||'',cost=I.reduce((s,x)=>s+(st(x.k)==='casa'?0:x.c),0),X=Object.entries(S.extras).filter(([,x])=>x.w===w),left=I.filter(x=>!st(x.k)).length+X.filter(([,x])=>!x.ok).length;
+ $('sum').innerHTML=`<p>Compra de sábado, ${dm(add(mon(w),-2))}. ${left?`Faltam <b>${left}</b> itens.`:'<b>Tudo no carrinho!</b>'}</p><div><span class="num">${brl(cost)}</span> estimados, teto de ${brl(C('teto'))}</div><div class="meter ${cost>C('teto')?'over':''}"><i style="width:${Math.min(100,cost/C('teto')*100)}%"></i></div><p class="soft">Os preços são uma estimativa e mudam por cidade e mercado. Toque em “Já temos” para tirar da conta. Confiram também óleo, sal e temperos.</p>`;
+ $('list').innerHTML=G.map((g,n)=>`<div><h3>${g}</h3><ul class="rows">${I.filter(x=>x.g===n).map(x=>{const s=st(x.k);return`<li class="${s?'done':''}">${chk(`data-buy="${x.k}"`,s==='ok','Comprado: '+x.n)}<div class="g"><b>${x.n}</b><small>${x.q}, cerca de ${brl(x.c)}</small></div><button class="btn" data-have="${x.k}" aria-pressed="${s==='casa'}">Já temos</button></li>`}).join('')}</ul></div>`).join('')+(X.length?`<div><h3>Outros</h3><ul class="rows">${X.map(([id,x])=>`<li class="${x.ok?'done':''}">${chk(`data-xok="${esc(id)}"`,!!x.ok,'Comprado: '+x.nome)}<div class="g"><b>${esc(x.nome)}</b></div><button class="btn" data-xdel="${esc(id)}">Tirar</button></li>`).join('')}</ul></div>`:'')}
+const T={economia:'Deixamos de gastar',mercado:'Mercado',livre:'Refeição livre',rua:'Fora do plano'};
+function money(){const A=Object.entries(S.dinheiro).sort((a,b)=>(b[1].at||0)-(a[1].at||0)),from=add(now(),-((dt(now()).getDay()+1)%7)),sum=(t,wk)=>A.reduce((s,[,x])=>s+(x.t===t&&(!wk||x.d>=from)?+x.v||0:0),0),m=(l,v,c)=>`<div><b>${l}</b>: ${brl(v)} de ${brl(c)}<div class="meter ${v>c?'over':''}"><i style="width:${Math.min(100,v/c*100)}%"></i></div></div>`;
+ $('money').innerHTML=`<p>Vocês deixaram de gastar</p><div class="num">${brl(sum('economia'))}</div><p class="soft">Combinem: a maior parte vai para as contas, uma parte pequena vira o prêmio.</p><h3 style="margin-top:22px">Semana de compras, desde sábado, ${dm(from)}</h3>${m('Mercado',sum('mercado',1),C('teto'))}${m('Refeição livre',sum('livre',1),C('livre'))}<p>Fora do plano: <b>${brl(sum('rua',1))}</b></p>`;
+ $('log').innerHTML=A.slice(0,40).map(([id,x])=>`<li><div class="g"><b>${T[x.t]||'Outro'}, ${brl(+x.v||0)}</b><small>${/^\d{4}-\d\d-\d\d$/.test(x.d)?dm(x.d):''}${x.n?', '+esc(x.n):''}</small></div><button class="btn" data-mdel="${esc(id)}">Apagar</button></li>`).join('')||'<li class="soft">Nada anotado ainda. A primeira compra entra aqui.</li>'}
+function train(){const r=wkOf(now())>=2?3:2;$('ex').innerHTML=`<h3>Circuito de força: ${r} voltas</h3><p class="soft">Descanse 1 minuto entre as voltas. ${r===2?'Na terceira semana sobe para 3.':''}</p>${EX.map(([n,q,t])=>`<details><summary>${n}, ${q}</summary><p>${t}</p></details>`).join('')}`}
+function render(){render.auto=Math.min(4,Math.max(0,wkOf(add(now(),2))));const w=curW();
+ hero();today();document.querySelectorAll('[data-weeks]').forEach(e=>e.innerHTML=[0,1,2,3,4].map(x=>`<button class="btn" data-wk="${x}" aria-pressed="${x===w}">Semana ${x+1}</button>`).join(''));menu();list();money();if(render.w!==wkOf(now())){render.w=wkOf(now());train()}}
+const curW=()=>wk??render.auto;
+function route(){const h=['hoje','cardapio','compras','treino','cofrinho'].includes(location.hash.slice(1))?location.hash.slice(1):'hoje';document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+h);$('hero').hidden=h!=='hoje';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',route);
+// ---- ações
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,w=curW();
+ if(d.mark)put('marcas',day+'_'+d.mark,{on:!on(day,d.mark)});
+ else if(d.day){day=add(day,+d.day);render()}
+ else if(d.goto){day=d.goto;render();scrollTo(0,0)}
+ else if(d.wk){wk=+d.wk;render()}
+ else if(d.prep){const k=w+'_'+d.prep;put('preparo',k,{on:!S.preparo[k]?.on})}
+ else if(d.buy||d.have){const k=w+'_'+(d.buy||d.have),v=d.buy?'ok':'casa';put('lista',k,{s:S.lista[k]?.s===v?'':v})}
+ else if(d.xok)put('extras',d.xok,{...S.extras[d.xok],ok:!S.extras[d.xok].ok});
+ else if(d.xdel)put('extras',d.xdel,null);
+ else if(d.mdel){const old=S.dinheiro[d.mdel];if(put('dinheiro',d.mdel,null)){toast('');const u=document.createElement('button');u.className='btn main';u.textContent='Apagado. Desfazer';u.onclick=()=>{put('dinheiro',d.mdel,old);$('toast').hidden=true};$('toast').append(u)}}
+ else if('crave'in d){const D=Math.max(0,Math.min(4,wkOf(day))),o=[...new Set([2,3,4,5,6].map(i=>slot(D,i)))].sort((a,b)=>J[a][1]-J[b][1]).slice(0,3);$('opts').innerHTML=o.map(k=>`<li><div class="g"><b>${J[k][0]}</b></div>${J[k][1]} min</li>`).join('');$('dc').showModal()}
+ else if('close'in d)b.closest('dialog').close()});
+$('menu').addEventListener('change',e=>{const i=e.target.dataset.slot;if(i){const w=curW();e.target.blur();put('cardapio',w+'_'+i,{r:e.target.value})}});
+$('fx').onsubmit=e=>{e.preventDefault();const n=$('xname').value.trim();if(n&&put('extras',newId(),{w:curW(),nome:n,ok:false}))e.target.reset()};
+const spend=(t,v,n)=>put('dinheiro',newId(),{t,v,n,d:now(),at:Date.now()});
+$('fm').onsubmit=e=>{e.preventDefault();const v=parse($('mv').value);if(!v)return toast('Digite um valor, como 45,90.');if(spend($('mt').value,v,$('mn').value.trim())){e.target.reset();toast('Anotado: '+brl(v))}};
+$('fc').onsubmit=e=>{e.preventDefault();const v=parse($('cv').value);if(!v)return toast('Digite quanto sairia o pedido.');if(spend('economia',v,'Cozinhamos em vez de pedir')){e.target.reset();$('dc').close();toast(brl(v)+' no cofrinho. Boa!')}};
+$('cfgOpen').onclick=()=>{for(const k of['a','b','ini','pw','pf'])$('s-'+k).value=C(k);for(const k of['teto','livre'])$('s-'+k).value=String(C(k)).replace('.',',');$('s-fz').checked=C('fz');$('ds').showModal()};
+$('fs').onsubmit=e=>{e.preventDefault();const n={fz:$('s-fz').checked};for(const k of['a','b','pw','pf'])n[k]=$('s-'+k).value.trim()||DEF[k];for(const k of['teto','livre'])n[k]=parse($('s-'+k).value)||DEF[k];let i=$('s-ini').value||C('ini');n.ini=add(i,-((dt(i).getDay()+6)%7));
+ for(const k in n)if(n[k]!==C(k)&&!put('config',k,{v:n[k]}))return;$('ds').close();toast('Ajustes salvos')};
+$('both').onclick=()=>{const t=now();if(put('marcas',t+'_amov',{on:true})&&put('marcas',t+'_bmov',{on:true}))toast('Marcado para os dois. Boa!')};
+let left=1200,end=0,tick=0;const clock=()=>{if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){end=0;clearInterval(tick);$('tgo').textContent='Começar';toast('20 minutos feitos!')}}$('clock').textContent=String(left/60|0).padStart(2,'0')+':'+String(left%60).padStart(2,'0')};
+$('tgo').onclick=()=>{if(end){clock();end=0;clearInterval(tick);$('tgo').textContent='Continuar'}else{if(!left)left=1200;end=Date.now()+left*1000;tick=setInterval(clock,500);$('tgo').textContent='Pausar'}};
+$('tzero').onclick=()=>{end=0;clearInterval(tick);left=1200;clock();$('tgo').textContent='Começar'};
+setInterval(()=>{const n=now();if(n!==lastNow){if(day===lastNow)day=n;lastNow=n;render()}},30000);
+// ---- banco compartilhado
+render();route();
+const slow=setTimeout(()=>warn('Ainda buscando os dados de vocês. Verifique a internet.'),10000);
+const lost=t=>{clearTimeout(slow);dead=true;warn(t);render()};
+(async()=>{db=await window.claude?.use?.('db').catch(()=>null)??null;if(!db)return lost('Sem conexão com os dados: o que marcar agora não fica salvo. Abra pelo link do Claude, com sua conta conectada.');
+ for(const c of COLS)db.collection(c).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());S[c]=o;if(!s.metadata.fromCache){ready[c]=true;if(COLS.every(x=>ready[x])){clearTimeout(slow);if(!dead)warn('')}}render()},()=>lost('A conexão com os dados caiu. Feche e abra o app para continuar salvando.'))})();
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
